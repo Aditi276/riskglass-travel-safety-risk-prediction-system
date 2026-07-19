@@ -1,0 +1,38 @@
+version: '3.9'
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: riskglass-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - riskglass_mongo_data:/data/db
+
+  backend:
+    build: ./backend
+    container_name: riskglass-backend
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    environment:
+      PORT: 5000
+      MONGO_URI: mongodb://mongo:27017/riskglass
+      JWT_SECRET: change-this-to-a-long-random-string
+      JWT_EXPIRES_IN: 7d
+      CLIENT_ORIGIN: http://localhost:5173
+    ports:
+      - "5000:5000"
+
+  frontend:
+    build: ./frontend
+    container_name: riskglass-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  riskglass_mongo_data:

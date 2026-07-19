@@ -1,0 +1,1072 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root{
+  /* case: the dark instrument housing */
+  --case:#1B1712;
+  --case-2:#242019;
+  --case-line:rgba(212,180,131,0.14);
+  /* glass: the ground-glass panel the content sits on */
+  --glass:#E7E4DA;
+  --glass-dim:#DCD8CA;
+  --text:#221E17;
+  --muted:#6E6858;
+  --muted-light:#A39E8C;
+  /* signal colors, read off the lens like filter gels */
+  --low:#4B6E52;
+  --low-bg:#DEE6DC;
+  --moderate:#9C6B26;
+  --moderate-bg:#EDE0C8;
+  --high:#93372B;
+  --high-bg:#EBD9D3;
+  /* brass instrument accents */
+  --brass:#B08D4F;
+  --brass-light:#D7BD87;
+  --line:#CBC5B1;
+  --radius:6px;
+}
+*{box-sizing:border-box;}
+.rg-root{
+  font-family:'Public Sans',sans-serif;
+  background:var(--case);
+  color:var(--glass);
+  min-height:100%;
+  border-radius:4px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  background-image:
+    radial-gradient(ellipse at 15% -10%, rgba(212,180,131,0.06), transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.03 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.rg-root h1,.rg-root h2,.rg-root h3,.rg-root .display{
+  font-family:'Zilla Slab',serif;
+  letter-spacing:-0.01em;
+}
+.rg-scroll{flex:1;overflow-y:auto;}
+
+/* ---------- topbar: the brass instrument rail ---------- */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 24px;background:var(--case-2);
+  border-bottom:1px solid var(--case-line);
+  box-shadow:0 1px 0 rgba(0,0,0,0.35);
+  position:sticky;top:0;z-index:20;
+}
+.brand{display:flex;align-items:center;gap:11px;cursor:pointer;}
+.brand-mark{
+  width:32px;height:32px;border-radius:50%;
+  border:1.5px solid var(--brass);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;color:var(--brass-light);flex-shrink:0;
+}
+.brand-mark::after{
+  content:'';position:absolute;inset:5px;border-radius:50%;
+  border:1px solid rgba(215,189,135,0.35);
+}
+.brand-mark svg{width:15px;height:15px;}
+.brand-name{font-family:'Zilla Slab',serif;font-weight:600;font-size:19px;color:var(--glass);letter-spacing:0.01em;line-height:1;}
+.brand-sub{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--brass-light);letter-spacing:0.15em;text-transform:uppercase;margin-top:3px;}
+.nav-links{display:flex;gap:2px;align-items:center;}
+.nav-btn{
+  background:transparent;border:none;border-bottom:2px solid transparent;color:var(--muted-light);
+  font-family:'Public Sans',sans-serif;font-size:13px;font-weight:600;
+  padding:8px 13px;cursor:pointer;transition:all .15s;
+}
+.nav-btn:hover{color:var(--glass);}
+.nav-btn.active{color:var(--brass-light);border-bottom-color:var(--brass);}
+.nav-mobile-toggle{display:none;background:none;border:none;color:var(--glass);cursor:pointer;padding:6px;}
+.user-chip{
+  display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;
+  font-size:10.5px;color:var(--muted-light);
+}
+.user-dot{width:6px;height:6px;border-radius:50%;background:var(--low);box-shadow:0 0 0 2px rgba(75,110,82,0.25);}
+.logout-link{color:var(--muted-light);cursor:pointer;text-decoration:underline;text-underline-offset:2px;font-size:11px;}
+.logout-link:hover{color:var(--glass);}
+
+/* ---------- generic layout ---------- */
+.page{padding:30px 28px 64px;max-width:1080px;margin:0 auto;}
+.page-head{margin-bottom:24px;}
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.18em;
+  text-transform:uppercase;color:var(--brass-light);margin-bottom:7px;
+}
+.page-title{font-size:27px;font-weight:600;color:var(--glass);margin:0;}
+.page-desc{color:var(--muted-light);font-size:13.5px;margin-top:7px;max-width:560px;line-height:1.55;}
+
+.card{
+  background:var(--glass);color:var(--text);border-radius:var(--radius);
+  padding:19px;border:1px solid var(--line);
+  box-shadow:0 1px 2px rgba(0,0,0,0.06);
+}
+.grid{display:grid;gap:14px;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+@media(max-width:900px){.grid-4{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:760px){.grid-3,.grid-2{grid-template-columns:1fr;}}
+@media(max-width:560px){.grid-4{grid-template-columns:1fr;}}
+
+.btn{
+  font-family:'Public Sans',sans-serif;font-weight:600;font-size:13px;
+  padding:10px 17px;border-radius:5px;border:none;cursor:pointer;transition:all .15s;
+}
+.btn-primary{background:var(--brass);color:#241D10;}
+.btn-primary:hover{background:var(--brass-light);}
+.btn-dark{background:var(--case);color:var(--glass);border:1px solid var(--case-line);}
+.btn-dark:hover{background:#000;}
+.btn-outline{background:transparent;border:1.5px solid var(--line);color:var(--text);}
+.btn-outline:hover{border-color:var(--brass);color:#8A6B34;}
+.btn-ghost{background:transparent;border:none;color:var(--muted);font-size:12.5px;text-decoration:underline;text-underline-offset:2px;}
+.btn-sm{padding:7px 12px;font-size:12px;border-radius:4px;}
+.btn:disabled{opacity:0.5;cursor:not-allowed;}
+.btn:focus-visible,.nav-btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--brass);outline-offset:2px;}
+
+input,select,textarea{
+  font-family:'Public Sans',sans-serif;font-size:13.5px;padding:10px 12px;
+  border:1.5px solid var(--line);border-radius:5px;background:#FBFAF6;color:var(--text);
+  width:100%;outline:none;transition:border-color .15s;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--brass);}
+label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;display:block;margin-bottom:6px;}
+.field{margin-bottom:14px;}
+
+.badge{
+  display:inline-flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;
+  font-size:10px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;
+  padding:3px 8px;border-radius:3px;border:1px solid currentColor;
+}
+.badge-low{background:var(--low-bg);color:var(--low);}
+.badge-moderate{background:var(--moderate-bg);color:var(--moderate);}
+.badge-high{background:var(--high-bg);color:var(--high);}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
+
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:var(--case-2);color:var(--glass);padding:11px 20px;border-radius:5px;
+  font-size:13px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,0.4);z-index:100;
+  border:1px solid var(--case-line);
+}
+
+.empty{
+  text-align:center;padding:48px 20px;color:var(--muted);
+}
+.empty svg{margin-bottom:12px;opacity:0.4;}
+.empty-title{font-family:'Zilla Slab',serif;font-size:17px;color:var(--text);margin-bottom:4px;}
+.empty-desc{font-size:13px;max-width:340px;margin:0 auto;line-height:1.5;}
+
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(147,55,43,0.4);}70%{box-shadow:0 0 0 7px rgba(147,55,43,0);}100%{box-shadow:0 0 0 0 rgba(147,55,43,0);}}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--high);animation:livePulse 1.8s infinite;flex-shrink:0;}
+.divider{height:1px;background:var(--case-line);margin:24px 0;}
+.divider-light{height:1px;background:var(--line);margin:16px 0;}
+
+::-webkit-scrollbar{width:9px;}
+::-webkit-scrollbar-thumb{background:rgba(212,180,131,0.2);border-radius:6px;}
+::-webkit-scrollbar-track{background:transparent;}
+
+@media(prefers-reduced-motion:reduce){.live-dot{animation:none;}}
+
+@media(max-width:700px){
+  .nav-links{display:none;}
+  .nav-links.mobile-open{
+    display:flex;flex-direction:column;position:absolute;top:60px;left:0;right:0;
+    background:var(--case-2);padding:10px;gap:2px;border-bottom:1px solid var(--case-line);z-index:30;
+  }
+  .nav-mobile-toggle{display:block;}
+  .page{padding:20px 16px 50px;}
+}
+</style>
+
+<div class="rg-root" id="rgRoot">
+  <div class="rg-scroll" id="rgScroll"></div>
+</div>
+
+<script>
+(function(){
+
+/* ============================= DATA ============================= */
+const ICONS = {
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 3.5v6c0 5-3.4 8.8-8 10.5-4.6-1.7-8-5.5-8-10.5v-6L12 2z"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  compass:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2.5 5.5L9 17l2.5-5.5L15 9z"/></svg>',
+  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 0112 0c0 4 1.5 5.5 1.5 5.5H4.5S6 12 6 8z" stroke-linejoin="round"/><path d="M9.5 16.5a2.5 2.5 0 005 0" stroke-linecap="round"/></svg>',
+  map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3L3 5v16l6-2 6 2 6-2V3l-6 2-6-2z" stroke-linejoin="round"/><path d="M9 3v16M15 5v16" /></svg>',
+  admin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.2"/><path d="M4.5 20c1-4 4-6 7.5-6s6.5 2 7.5 6"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>',
+  suitcase:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2" /></svg>',
+  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>',
+  cloud:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 18a4 4 0 01-.4-8 5 5 0 019.6-1.5A4.5 4.5 0 0117 18H7z"/></svg>',
+  pulse:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l2-7 4 14 2-7h6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 21V4M5 4h13l-3 4 3 4H5" stroke-linejoin="round"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2m-8 0v12a1 1 0 001 1h6a1 1 0 001-1V7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  hazard:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 19l6-11 4 7 2-3.5L20 19H3z" stroke-linejoin="round"/><path d="M12 3v2M9 5l1 1M15 5l-1 1" stroke-linecap="round"/></svg>',
+  lens:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="7.5"/><path d="M12 7v2.2M12 14.8V17M17 12h-2.2M9.2 12H7" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>',
+  live:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M6.5 6.5a8 8 0 000 11M17.5 6.5a8 8 0 010 11" stroke-linecap="round"/></svg>',
+  download:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v13m0 0l-4.5-4.5M12 16l4.5-4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 19h16" stroke-linecap="round"/></svg>'
+};
+
+const DESTINATIONS = [
+ {id:'paris',name:'Paris',country:'France',weather:1,health:1,political:1,disaster:1,
+  wDesc:'Seasonal storms possible; no severe systems tracked.',hDesc:'Routine advisories only; no active outbreaks.',pDesc:'Stable; isolated protest activity in central districts.',dDesc:'No significant natural hazard activity detected in this region.'},
+ {id:'tokyo',name:'Tokyo',country:'Japan',weather:2,health:1,political:1,disaster:3,
+  wDesc:'Typhoon season approach; monitor coastal advisories.',hDesc:'Standard vaccination guidance; no outbreak alerts.',pDesc:'Stable governance; low civil unrest risk.',dDesc:'Active seismic monitoring; region sits on a major fault system.'},
+ {id:'bangkok',name:'Bangkok',country:'Thailand',weather:2,health:2,political:2,disaster:2,
+  wDesc:'Monsoon flooding possible in low-lying districts.',hDesc:'Dengue activity elevated this season.',pDesc:'Occasional demonstrations; monitor local guidance.',dDesc:'Elevated flood-hazard monitoring during monsoon season.'},
+ {id:'cairo',name:'Cairo',country:'Egypt',weather:1,health:2,political:2,disaster:1,
+  wDesc:'Extreme heat advisories in summer months.',hDesc:'Water-borne illness precautions recommended.',pDesc:'Enhanced security presence in tourist zones.',dDesc:'No significant natural hazard activity detected in this region.'},
+ {id:'rio',name:'Rio de Janeiro',country:'Brazil',weather:2,health:2,political:2,disaster:2,
+  wDesc:'Heavy rain season increases landslide risk in hillside areas.',hDesc:'Mosquito-borne illness precautions advised.',pDesc:'Elevated petty crime; avoid isolated areas after dark.',dDesc:'Landslide-hazard monitoring active in hillside communities.'},
+ {id:'nyc',name:'New York City',country:'United States',weather:2,health:1,political:1,disaster:2,
+  wDesc:'Hurricane season monitoring for coastal areas.',hDesc:'No active health advisories.',pDesc:'Stable; standard urban precautions apply.',dDesc:'Coastal storm-surge monitoring active during hurricane season.'},
+ {id:'london',name:'London',country:'United Kingdom',weather:1,health:1,political:1,disaster:1,
+  wDesc:'Mild conditions; occasional wind advisories.',hDesc:'No active health advisories.',pDesc:'Stable; low unrest risk.',dDesc:'No significant natural hazard activity detected in this region.'},
+ {id:'nairobi',name:'Nairobi',country:'Kenya',weather:1,health:2,political:2,disaster:1,
+  wDesc:'Seasonal rains may affect regional travel routes.',hDesc:'Malaria precautions recommended for surrounding regions.',pDesc:'Monitor localized demonstrations near government buildings.',dDesc:'No significant natural hazard activity detected in this region.'},
+ {id:'manila',name:'Manila',country:'Philippines',weather:3,health:2,political:2,disaster:3,
+  wDesc:'Active typhoon system tracked; flooding likely.',hDesc:'Seasonal dengue and flu activity elevated.',pDesc:'Isolated regional security concerns outside metro area.',dDesc:'Active typhoon and seismic-hazard monitoring in effect.'},
+ {id:'istanbul',name:'Istanbul',country:'Türkiye',weather:1,health:1,political:2,disaster:3,
+  wDesc:'Stable seasonal conditions.',hDesc:'No active health advisories.',pDesc:'Periodic large gatherings; plan around scheduled events.',dDesc:'Active seismic monitoring; region sits on a major fault system.'},
+ {id:'mexicocity',name:'Mexico City',country:'Mexico',weather:1,health:2,political:2,disaster:3,
+  wDesc:'Air quality alerts possible in dry season.',hDesc:'Altitude-related precautions for new arrivals.',pDesc:'Exercise increased caution in specific districts.',dDesc:'Active seismic monitoring; region sits on a major fault system.'},
+ {id:'bali',name:'Bali',country:'Indonesia',weather:2,health:2,political:1,disaster:3,
+  wDesc:'Seasonal storms possible; no severe systems tracked.',hDesc:'Mosquito-borne illness precautions advised.',pDesc:'Stable; low unrest risk.',dDesc:'Active volcanic and seismic monitoring, including tsunami-hazard zones.'},
+ {id:'dubai',name:'Dubai',country:'UAE',weather:1,health:1,political:1,disaster:1,
+  wDesc:'Extreme summer heat; sandstorm advisories possible.',hDesc:'No active health advisories.',pDesc:'Stable; strict local regulations apply.',dDesc:'No significant natural hazard activity detected in this region.'},
+ {id:'moscow',name:'Moscow',country:'Russia',weather:1,health:1,political:3,disaster:1,
+  wDesc:'Severe winter cold advisories in season.',hDesc:'No active health advisories.',pDesc:'Elevated travel restrictions and reporting requirements in effect.',dDesc:'No significant natural hazard activity detected in this region.'},
+ {id:'kyiv',name:'Kyiv',country:'Ukraine',weather:1,health:2,political:3,disaster:1,
+  wDesc:'Standard seasonal conditions.',hDesc:'Healthcare infrastructure strain reported in some regions.',pDesc:'Active conflict-related travel restrictions in effect.',dDesc:'No significant natural hazard activity detected in this region.'},
+ {id:'beijing',name:'Beijing',country:'China',weather:2,health:1,political:2,disaster:2,
+  wDesc:'Seasonal air quality and sandstorm advisories.',hDesc:'No active outbreak alerts.',pDesc:'Enhanced monitoring of foreign travelers in some regions.',dDesc:'Moderate seismic-hazard monitoring active in surrounding region.'},
+ {id:'sydney',name:'Sydney',country:'Australia',weather:2,health:1,political:1,disaster:2,
+  wDesc:'Bushfire season monitoring in surrounding regions.',hDesc:'No active health advisories.',pDesc:'Stable; low unrest risk.',dDesc:'Bushfire-hazard monitoring active in surrounding regions.'},
+ {id:'capetown',name:'Cape Town',country:'South Africa',weather:1,health:1,political:2,disaster:2,
+  wDesc:'Seasonal drought monitoring in effect.',hDesc:'No active health advisories.',pDesc:'Localized petty crime; avoid isolated areas after dark.',dDesc:'Drought and wildfire-hazard monitoring active in surrounding region.'},
+ {id:'mumbai',name:'Mumbai',country:'India',weather:2,health:2,political:1,disaster:2,
+  wDesc:'Monsoon flooding likely in low-lying areas.',hDesc:'Seasonal water-borne illness precautions advised.',pDesc:'Stable; standard urban precautions apply.',dDesc:'Elevated flood and cyclone-hazard monitoring during monsoon season.'},
+ {id:'reykjavik',name:'Reykjavik',country:'Iceland',weather:2,health:1,political:1,disaster:3,
+  wDesc:'Standard seasonal conditions; occasional wind advisories.',hDesc:'No active health advisories.',pDesc:'Stable; very low unrest risk.',dDesc:'Active volcanic and seismic monitoring near populated areas.'}
+];
+const SEV = {1:'low',2:'moderate',3:'high'};
+const SEV_LABEL = {1:'Low',2:'Moderate',3:'High'};
+const SOURCES = {weather:'Weather Monitoring Network',health:'Global Health Advisory Desk',political:'Regional Stability Monitor',disaster:'Natural Disaster Monitoring Network'};
+
+function getLiveWarnings(){
+  const cats = ['weather','health','political','disaster'];
+  const catLabel = {weather:'Weather',health:'Health',political:'Political',disaster:'Natural disaster'};
+  const out = [];
+  DESTINATIONS.forEach(d=>{
+    const r = effectiveRisk(d);
+    cats.forEach(c=>{
+      if(r[c] >= 2){
+        out.push({dest:d.name, cat:catLabel[c], sev:r[c]});
+      }
+    });
+  });
+  out.sort((a,b)=> b.sev - a.sev);
+  return out;
+}
+
+/* ============================= STORAGE ============================= */
+const memFallback = {};
+async function sGet(key, shared){
+  try{ const r = await window.storage.get(key, !!shared); return r ? r.value : null; }
+  catch(e){ return memFallback[key] !== undefined ? memFallback[key] : null; }
+}
+async function sSet(key, value, shared){
+  try{ await window.storage.set(key, value, !!shared); memFallback[key]=value; }
+  catch(e){ memFallback[key]=value; }
+}
+async function sList(prefix, shared){
+  try{ const r = await window.storage.list(prefix, !!shared); return r ? r.keys : []; }
+  catch(e){ return Object.keys(memFallback).filter(k=>k.startsWith(prefix)); }
+}
+
+/* ============================= STATE ============================= */
+let state = {
+  view:'auth', authTab:'login', session:null, // {email,name,role}
+  selectedDest: DESTINATIONS[0].id,
+  plans:[], subs:[], overrides:{}, users:[], reports:[],
+  mobileNavOpen:false, loading:true,
+  liveIndex:0, liveTimestamp:Date.now()
+};
+
+function toast(msg){
+  const el = document.createElement('div');
+  el.className='toast'; el.textContent=msg;
+  document.getElementById('rgRoot').appendChild(el);
+  setTimeout(()=>el.remove(),2600);
+}
+
+function effectiveRisk(dest){
+  const o = state.overrides[dest.id] || {};
+  return {
+    weather: o.weather || dest.weather,
+    health: o.health || dest.health,
+    political: o.political || dest.political,
+    disaster: o.disaster || dest.disaster
+  };
+}
+function overallSeverity(dest){
+  const r = effectiveRisk(dest);
+  return Math.max(r.weather, r.health, r.political, r.disaster);
+}
+
+/* ============================= DATA LOADERS ============================= */
+async function loadOverrides(){
+  const out = {};
+  const keys = await sList('override:', true);
+  for(const k of keys){
+    const v = await sGet(k, true);
+    if(v){ try{ out[k.replace('override:','')] = JSON.parse(v); }catch(e){} }
+  }
+  state.overrides = out;
+}
+async function loadReports(){
+  const out=[];
+  const keys = await sList('report:', true);
+  for(const k of keys){ const v = await sGet(k,true); if(v){ try{ out.push(JSON.parse(v)); }catch(e){} } }
+  out.sort((a,b)=> b.timestamp - a.timestamp);
+  state.reports = out;
+}
+async function loadUserList(){
+  const out=[];
+  const keys = await sList('users:', true);
+  for(const k of keys){ const v = await sGet(k,true); if(v){ try{ out.push(JSON.parse(v)); }catch(e){} } }
+  state.users = out;
+}
+async function loadPersonal(){
+  if(!state.session) return;
+  const email = state.session.email;
+  const plansRaw = await sGet('plans:'+email, false);
+  const subsRaw = await sGet('subs:'+email, false);
+  state.plans = plansRaw ? JSON.parse(plansRaw) : [];
+  state.subs = subsRaw ? JSON.parse(subsRaw) : [];
+}
+async function savePersonal(){
+  if(!state.session) return;
+  const email = state.session.email;
+  await sSet('plans:'+email, JSON.stringify(state.plans), false);
+  await sSet('subs:'+email, JSON.stringify(state.subs), false);
+}
+
+async function seedDemoAccounts(){
+  const admin = await sGet('users:admin@riskglass.app', true);
+  if(!admin){
+    await sSet('users:admin@riskglass.app', JSON.stringify({name:'Site Administrator',email:'admin@riskglass.app',password:'admin123',role:'admin'}), true);
+  }
+  const demo = await sGet('users:demo@riskglass.app', true);
+  if(!demo){
+    await sSet('users:demo@riskglass.app', JSON.stringify({name:'Demo Traveler',email:'demo@riskglass.app',password:'demo123',role:'traveler'}), true);
+  }
+}
+
+/* ============================= AUTH ============================= */
+async function doLogin(email, password){
+  const raw = await sGet('users:'+email, true);
+  if(!raw){ toast('No account found with that email.'); return; }
+  const user = JSON.parse(raw);
+  if(user.password !== password){ toast('Incorrect password.'); return; }
+  state.session = {email:user.email, name:user.name, role:user.role};
+  await loadPersonal();
+  state.view = 'dashboard';
+  render();
+  toast('Welcome back, '+user.name.split(' ')[0]+'.');
+}
+async function doRegister(name,email,password){
+  if(!name||!email||!password){ toast('Fill in all fields.'); return; }
+  const existing = await sGet('users:'+email, true);
+  if(existing){ toast('An account already exists for that email.'); return; }
+  await sSet('users:'+email, JSON.stringify({name,email,password,role:'traveler'}), true);
+  state.session = {email,name,role:'traveler'};
+  await loadPersonal();
+  state.view='dashboard';
+  render();
+  toast('Account created. Welcome, '+name.split(' ')[0]+'.');
+}
+function doLogout(){
+  state.session=null; state.plans=[]; state.subs=[]; state.view='auth'; state.authTab='login';
+  render();
+}
+
+/* ============================= VIEWS ============================= */
+function shellNav(){
+  if(!state.session) return '';
+  const isAdmin = state.session.role==='admin';
+  const items = [
+    ['search','Search',ICONS.search],
+    ['dashboard','Briefing',ICONS.lens],
+    ['alerts','Alerts',ICONS.bell],
+    ['plans','My Plans',ICONS.suitcase],
+  ];
+  if(isAdmin) items.push(['admin','Admin',ICONS.admin]);
+  return items.map(([v,label])=>
+    `<button class="nav-btn ${state.view===v?'active':''}" data-nav="${v}">${label}</button>`
+  ).join('');
+}
+
+function renderTopbar(){
+  const logged = !!state.session;
+  return `
+  <div class="topbar">
+    <div class="brand" data-nav="${logged?'dashboard':'auth'}">
+      <div class="brand-mark">${ICONS.lens}</div>
+      <div>
+        <div class="brand-name">RiskGlass</div>
+        <div class="brand-sub">Risk, in focus</div>
+      </div>
+    </div>
+    ${logged ? `
+      <button class="nav-mobile-toggle" id="mobileToggle">${ICONS.menu}</button>
+      <div class="nav-links ${state.mobileNavOpen?'mobile-open':''}" id="navLinks">${shellNav()}</div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div class="user-chip"><span class="user-dot"></span>${state.session.name}${state.session.role==='admin'?' · admin':''}</div>
+        <span class="logout-link" id="logoutBtn">Sign out</span>
+      </div>
+    ` : `<div class="user-chip">Demo prototype — data simulated for evaluation</div>`}
+  </div>`;
+}
+
+function riskGauge(sev){
+  // A rangefinder-style lens dial: three signal bands around the rim, a focus-ring
+  // of tick marks, and a needle resting on the current band — read like an instrument.
+  const color = sev===1?'var(--low)':sev===2?'var(--moderate)':'var(--high)';
+  const cx=80, cy=80, r=58;
+  const pt = (deg)=>{
+    const rad = deg*Math.PI/180;
+    return [cx + r*Math.sin(rad), cy - r*Math.cos(rad)];
+  };
+  const [lx1,ly1] = pt(-150), [lx2,ly2] = pt(-50);
+  const [mx1,my1] = pt(-50),  [mx2,my2] = pt(50);
+  const [hx1,hy1] = pt(50),   [hx2,hy2] = pt(150);
+  const needleAngle = -100 + (sev-1)*100;
+  const nrad = needleAngle*Math.PI/180;
+  const nx = cx + 43*Math.sin(nrad), ny = cy - 43*Math.cos(nrad);
+
+  let ticks = '';
+  for(let d=0; d<360; d+=30){
+    const rad = d*Math.PI/180;
+    const x1 = cx + 59*Math.sin(rad), y1 = cy - 59*Math.cos(rad);
+    const x2 = cx + 65*Math.sin(rad), y2 = cy - 65*Math.cos(rad);
+    ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(176,141,79,0.4)" stroke-width="1.4"/>`;
+  }
+
+  return `
+  <svg viewBox="0 0 160 160" style="width:150px;height:150px;">
+    <circle cx="${cx}" cy="${cy}" r="70" fill="none" stroke="rgba(176,141,79,0.25)" stroke-width="1"/>
+    ${ticks}
+    <path d="M ${lx1.toFixed(1)},${ly1.toFixed(1)} A ${r} ${r} 0 0 1 ${lx2.toFixed(1)},${ly2.toFixed(1)}" fill="none" stroke="var(--low)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M ${mx1.toFixed(1)},${my1.toFixed(1)} A ${r} ${r} 0 0 1 ${mx2.toFixed(1)},${my2.toFixed(1)}" fill="none" stroke="var(--moderate)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M ${hx1.toFixed(1)},${hy1.toFixed(1)} A ${r} ${r} 0 0 1 ${hx2.toFixed(1)},${hy2.toFixed(1)}" fill="none" stroke="var(--high)" stroke-width="9" stroke-linecap="round"/>
+    <line x1="${cx-9}" y1="${cy}" x2="${cx+9}" y2="${cy}" stroke="rgba(34,30,23,0.18)" stroke-width="1"/>
+    <line x1="${cx}" y1="${cy-9}" x2="${cx}" y2="${cy+9}" stroke="rgba(34,30,23,0.18)" stroke-width="1"/>
+    <line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="${color}" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="${cx}" cy="${cy}" r="5" fill="${color}"/>
+    <circle cx="${cx}" cy="${cy}" r="5" fill="none" stroke="#FBFAF6" stroke-width="1.2"/>
+  </svg>`;
+}
+
+function sparkline(seed, sev){
+  // deterministic pseudo-history for the "historical risk tracking" feature
+  let pts=[]; let x=0;
+  const rand = mulberry32(seed);
+  let val = sev;
+  for(let i=0;i<10;i++){
+    val = Math.min(3, Math.max(1, val + (rand()-0.5)*0.9));
+    pts.push(val);
+  }
+  pts.push(sev);
+  const w=220,h=48,step=w/(pts.length-1);
+  const path = pts.map((p,i)=>{
+    const y = h - ((p-1)/2)*h*0.85 - 4;
+    return (i===0?'M':'L')+ (i*step).toFixed(1)+','+y.toFixed(1);
+  }).join(' ');
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:48px;"><path d="${path}" fill="none" stroke="var(--brass)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+function mulberry32(a){
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  }
+}
+function seedFromStr(s){ let h=0; for(let i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))|0; } return h; }
+
+function renderAuth(){
+  const tab = state.authTab;
+  return `
+  <div class="page" style="max-width:420px;padding-top:60px;">
+    <div style="text-align:center;margin-bottom:26px;">
+      <div style="width:52px;height:52px;border-radius:50%;border:1.5px solid var(--brass);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;position:relative;color:var(--brass-light);">
+        <div style="position:absolute;inset:8px;border-radius:50%;border:1px solid rgba(215,189,135,0.35);"></div>
+        <span style="width:22px;height:22px;">${ICONS.lens}</span>
+      </div>
+      <h1 style="font-size:26px;color:var(--glass);margin:0 0 6px;">RiskGlass</h1>
+      <p style="color:var(--muted-light);font-size:13.5px;line-height:1.5;">Weather, health, political and hazard risk, brought into one clear view before you travel.</p>
+    </div>
+    <div class="card">
+      <div style="display:flex;gap:6px;margin-bottom:18px;background:var(--glass-dim);padding:4px;border-radius:5px;">
+        <button class="btn-sm" style="flex:1;border-radius:6px;border:none;font-weight:600;background:${tab==='login'?'#FBFAF6':'transparent'};color:${tab==='login'?'var(--text)':'var(--muted)'};cursor:pointer;padding:8px;" data-auth-tab="login">Sign in</button>
+        <button class="btn-sm" style="flex:1;border-radius:6px;border:none;font-weight:600;background:${tab==='register'?'#FBFAF6':'transparent'};color:${tab==='register'?'var(--text)':'var(--muted)'};cursor:pointer;padding:8px;" data-auth-tab="register">Register</button>
+      </div>
+      ${tab==='login' ? `
+        <div class="field"><label>Email</label><input id="loginEmail" type="email" placeholder="you@example.com"/></div>
+        <div class="field"><label>Password</label><input id="loginPassword" type="password" placeholder="••••••••"/></div>
+        <button class="btn btn-primary" style="width:100%;" id="loginSubmit">Sign in</button>
+        <div class="divider-light"></div>
+        <p style="font-size:11.5px;color:var(--muted);text-align:center;margin-bottom:8px;">Quick demo access — no signup needed</p>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-outline btn-sm" style="flex:1;" id="demoTraveler">Traveler demo</button>
+          <button class="btn btn-outline btn-sm" style="flex:1;" id="demoAdmin">Admin demo</button>
+        </div>
+      ` : `
+        <div class="field"><label>Full name</label><input id="regName" placeholder="Jordan Reyes"/></div>
+        <div class="field"><label>Email</label><input id="regEmail" type="email" placeholder="you@example.com"/></div>
+        <div class="field"><label>Password</label><input id="regPassword" type="password" placeholder="At least 6 characters"/></div>
+        <button class="btn btn-primary" style="width:100%;" id="registerSubmit">Create account</button>
+      `}
+    </div>
+    <p style="font-size:11px;color:var(--muted-light);text-align:center;margin-top:16px;line-height:1.6;">Prototype build — accounts and risk data are simulated for demonstration and stored for this evaluation session only.</p>
+  </div>`;
+}
+
+function renderSearch(){
+  const q = state._searchQuery || '';
+  const filtered = DESTINATIONS.filter(d => (d.name+' '+d.country).toLowerCase().includes(q.toLowerCase()));
+  return `
+  <div class="page">
+    <div class="page-head">
+      <div class="eyebrow">Destination search</div>
+      <h1 class="page-title">Where are you headed?</h1>
+      <p class="page-desc">Search any monitored destination to pull a full weather, health, and political risk briefing.</p>
+    </div>
+    <div style="position:relative;margin-bottom:22px;">
+      <input id="searchInput" placeholder="Search a city or country…" value="${q.replace(/"/g,'&quot;')}" style="padding:14px 16px;font-size:15px;"/>
+    </div>
+    <div class="grid grid-3">
+      ${filtered.map(d=>{
+        const sev = overallSeverity(d);
+        return `
+        <div class="card" style="cursor:pointer;" data-open-dest="${d.id}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+            <div>
+              <div style="font-family:'Zilla Slab',serif;font-weight:600;font-size:17px;">${d.name}</div>
+              <div style="font-size:12px;color:var(--muted);">${d.country}</div>
+            </div>
+            <span class="badge badge-${SEV[sev]}"><span class="badge-dot"></span>${SEV_LABEL[sev]}</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--muted);line-height:1.5;">${d.pDesc}</div>
+        </div>`;
+      }).join('') || `<div class="empty" style="grid-column:1/-1;">${ICONS.search}<div class="empty-title">No matches</div><div class="empty-desc">Try another city or country name.</div></div>`}
+    </div>
+  </div>`;
+}
+
+function renderDashboard(){
+  const dest = DESTINATIONS.find(d=>d.id===state.selectedDest) || DESTINATIONS[0];
+  const r = effectiveRisk(dest);
+  const sev = overallSeverity(dest);
+  const isSubscribed = state.subs.some(s=>s.destId===dest.id);
+  const cats = [
+    {key:'weather',label:'Weather',icon:ICONS.cloud,val:r.weather,desc:dest.wDesc},
+    {key:'health',label:'Health',icon:ICONS.pulse,val:r.health,desc:dest.hDesc},
+    {key:'political',label:'Political',icon:ICONS.flag,val:r.political,desc:dest.pDesc},
+    {key:'disaster',label:'Natural Disaster',icon:ICONS.hazard,val:r.disaster,desc:dest.dDesc},
+  ];
+  return `
+  <div class="page">
+    <div class="page-head" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;">
+      <div>
+        <div class="eyebrow">Field briefing</div>
+        <h1 class="page-title">${dest.name}, ${dest.country}</h1>
+        <p class="page-desc">Live-simulated briefing across weather, health, and political categories.</p>
+      </div>
+      <select id="destSelect" style="width:220px;">
+        ${DESTINATIONS.map(d=>`<option value="${d.id}" ${d.id===dest.id?'selected':''}>${d.name}, ${d.country}</option>`).join('')}
+      </select>
+    </div>
+
+    <div class="card" style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:18px;">
+      ${riskGauge(sev)}
+      <div style="flex:1;min-width:200px;">
+        <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;font-weight:600;margin-bottom:4px;">Overall safety risk</div>
+        <div style="font-family:'Zilla Slab',serif;font-size:26px;font-weight:600;margin-bottom:10px;">${SEV_LABEL[sev]} risk</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-dark btn-sm" id="subscribeBtn">${isSubscribed?'Subscribed ✓':'Subscribe to alerts'}</button>
+          <button class="btn btn-outline btn-sm" id="savePlanBtn">Save travel plan</button>
+          <button class="btn btn-ghost" id="reportBtn">Report an issue</button>
+        </div>
+      </div>
+      <div style="min-width:180px;">
+        <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;font-weight:600;margin-bottom:6px;">30-day trend</div>
+        ${sparkline(seedFromStr(dest.id), sev)}
+      </div>
+    </div>
+
+    <div class="grid grid-4">
+      ${cats.map(c=>`
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div style="display:flex;align-items:center;gap:8px;color:var(--brass);">${c.icon}<span style="font-weight:600;font-size:14px;color:var(--text);">${c.label}</span></div>
+            <span class="badge badge-${SEV[c.val]}"><span class="badge-dot"></span>${SEV_LABEL[c.val]}</span>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin-bottom:12px;">${c.desc}</p>
+          <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted-light);border-top:1px solid var(--line);padding-top:8px;">
+            <span>${SOURCES[c.key]}</span><span>Updated today</span>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  </div>`;
+}
+
+function renderAlerts(){
+  const subs = state.subs;
+  const feedItems = subs.slice(0,6).flatMap(s=>{
+    const dest = DESTINATIONS.find(d=>d.id===s.destId);
+    if(!dest) return [];
+    const r = effectiveRisk(dest);
+    const top = Object.entries(r).sort((a,b)=>b[1]-a[1])[0];
+    return [{dest:dest.name, cat:top[0], sev:top[1]}];
+  });
+  const warnings = getLiveWarnings();
+  const tickerMsg = warnings.length
+    ? `${warnings[state.liveIndex % warnings.length].dest}: ${warnings[state.liveIndex % warnings.length].cat.toLowerCase()} risk currently ${SEV_LABEL[warnings[state.liveIndex % warnings.length].sev].toLowerCase()}`
+    : 'No elevated warnings across monitored destinations right now.';
+  return `
+  <div class="page">
+    <div class="page-head">
+      <div class="eyebrow">Alerts &amp; notifications</div>
+      <h1 class="page-title">Your alert settings</h1>
+      <p class="page-desc">Manage which destinations notify you, and how, as conditions change.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:18px;display:flex;align-items:center;gap:12px;background:var(--ink-2);border-color:rgba(255,255,255,0.1);">
+      <span class="live-dot"></span>
+      <div style="flex:1;min-width:0;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--brass-light);margin-bottom:2px;">Live · real-time destination monitoring</div>
+        <div id="liveTickerMsg" style="color:var(--glass);font-size:13.5px;">${tickerMsg}</div>
+      </div>
+      <div id="liveTickerTime" style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--muted-light);white-space:nowrap;">updated just now</div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px;">
+      <div style="font-weight:600;margin-bottom:12px;">Pre-travel reminder window</div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <input type="range" id="reminderRange" min="1" max="14" value="${state._reminderDays||3}" style="width:220px;"/>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:13px;" id="reminderVal">${state._reminderDays||3} days before departure</span>
+      </div>
+    </div>
+
+    <div style="font-weight:600;color:var(--glass);margin-bottom:10px;">Real-time destination warnings (${warnings.length})</div>
+    <div class="card" style="margin-bottom:24px;max-height:220px;overflow-y:auto;">
+      ${warnings.length===0 ? `<div style="color:var(--muted);font-size:13px;">No destinations currently show elevated risk.</div>` :
+        warnings.slice(0,10).map(w=>`
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);">
+          <div style="font-size:13px;"><b>${w.dest}</b> — ${w.cat} warning active</div>
+          <span class="badge badge-${SEV[w.sev]}"><span class="badge-dot"></span>${SEV_LABEL[w.sev]}</span>
+        </div>`).join('')
+      }
+    </div>
+
+    <div style="font-weight:600;color:var(--glass);margin-bottom:10px;">Subscribed destinations (${subs.length})</div>
+    ${subs.length===0 ? `
+      <div class="card empty">${ICONS.bell.replace('currentColor','var(--muted-light)')}<div class="empty-title">No subscriptions yet</div><div class="empty-desc">Open a destination's dashboard and subscribe to start receiving alerts.</div></div>
+    ` : `
+      <div class="grid grid-2" style="margin-bottom:24px;">
+        ${subs.map(s=>{
+          const dest = DESTINATIONS.find(d=>d.id===s.destId);
+          if(!dest) return '';
+          const sev = overallSeverity(dest);
+          return `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <div style="font-weight:600;">${dest.name}</div>
+              <span class="badge badge-${SEV[sev]}"><span class="badge-dot"></span>${SEV_LABEL[sev]}</span>
+            </div>
+            <div style="display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin-bottom:10px;">
+              <label style="display:flex;align-items:center;gap:6px;text-transform:none;font-weight:400;font-size:12.5px;"><input type="checkbox" data-sub-email="${s.destId}" ${s.email?'checked':''} style="width:auto;"/> Email</label>
+              <label style="display:flex;align-items:center;gap:6px;text-transform:none;font-weight:400;font-size:12.5px;"><input type="checkbox" data-sub-inapp="${s.destId}" ${s.inapp?'checked':''} style="width:auto;"/> In-app</label>
+            </div>
+            <button class="btn-ghost" data-unsub="${s.destId}">Unsubscribe</button>
+          </div>`;
+        }).join('')}
+      </div>
+    `}
+
+    <div style="font-weight:600;color:var(--glass);margin-bottom:10px;">Recent alert feed</div>
+    <div class="card">
+      ${feedItems.length===0 ? `<div style="color:var(--muted);font-size:13px;">Nothing to show yet — subscribe to a destination to populate your feed.</div>` :
+        feedItems.map(f=>`
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);">
+          <div style="font-size:13px;"><b>${f.dest}</b> — elevated ${f.cat} signal detected</div>
+          <span class="badge badge-${SEV[f.sev]}"><span class="badge-dot"></span>${SEV_LABEL[f.sev]}</span>
+        </div>`).join('')
+      }
+    </div>
+  </div>`;
+}
+
+function renderPlans(){
+  const plans = state.plans;
+  return `
+  <div class="page">
+    <div class="page-head">
+      <div class="eyebrow">Travel plans</div>
+      <h1 class="page-title">My travel plans</h1>
+      <p class="page-desc">Save upcoming trips to track their safety risk over time.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:22px;">
+      <div style="font-weight:600;margin-bottom:12px;">Add a plan</div>
+      <div class="grid grid-3">
+        <div class="field" style="margin-bottom:0;"><label>Destination</label>
+          <select id="planDest">${DESTINATIONS.map(d=>`<option value="${d.id}">${d.name}, ${d.country}</option>`).join('')}</select>
+        </div>
+        <div class="field" style="margin-bottom:0;"><label>Start date</label><input type="date" id="planStart"/></div>
+        <div class="field" style="margin-bottom:0;"><label>End date</label><input type="date" id="planEnd"/></div>
+      </div>
+      <button class="btn btn-primary btn-sm" style="margin-top:14px;" id="addPlanBtn">Save plan</button>
+    </div>
+
+    ${plans.length===0 ? `
+      <div class="card empty">${ICONS.suitcase.replace('currentColor','var(--muted-light)')}<div class="empty-title">No saved plans</div><div class="empty-desc">Add your first trip above to track destination risk before you travel.</div></div>
+    ` : `
+      <div class="grid grid-2">
+        ${plans.map((p,i)=>{
+          const dest = DESTINATIONS.find(d=>d.id===p.destId);
+          const sev = overallSeverity(dest);
+          return `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <div>
+                <div style="font-weight:600;font-family:'Zilla Slab',serif;font-size:16px;">${dest.name}</div>
+                <div style="font-size:12px;color:var(--muted);margin-top:2px;">${p.start||'—'} → ${p.end||'—'}</div>
+              </div>
+              <span class="badge badge-${SEV[sev]}"><span class="badge-dot"></span>${SEV_LABEL[sev]}</span>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:12px;">
+              <button class="btn-ghost" data-open-dest="${dest.id}">View dashboard</button>
+              <button class="btn-ghost" data-del-plan="${i}" style="color:var(--high);">Remove</button>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    `}
+  </div>`;
+}
+
+function renderAdmin(){
+  const kpis = [
+    ['Destinations monitored', DESTINATIONS.length],
+    ['Active subscriptions (this session)', state.subs.length],
+    ['Registered users', state.users.length],
+    ['Alert delivery success rate', '98.6%'],
+    ['Risk update accuracy (est.)', '94.2%'],
+    ['Open user reports', state.reports.filter(r=>r.status==='open').length],
+  ];
+  const dist = {1:0,2:0,3:0};
+  DESTINATIONS.forEach(d=> dist[overallSeverity(d)]++ );
+  const maxDist = Math.max(...Object.values(dist),1);
+
+  return `
+  <div class="page">
+    <div class="page-head" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;">
+      <div>
+        <div class="eyebrow">Admin panel</div>
+        <h1 class="page-title">System overview</h1>
+        <p class="page-desc">Monitor feeds, adjust risk classifications manually, and review traveler reports.</p>
+      </div>
+      <button class="btn btn-dark" id="genReportBtn" style="display:flex;align-items:center;gap:8px;">${ICONS.download} Generate analytics report</button>
+    </div>
+
+    <div class="grid grid-3" style="margin-bottom:22px;">
+      ${kpis.map(([label,val])=>`
+        <div class="card">
+          <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;font-weight:600;margin-bottom:6px;">${label}</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:600;">${val}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="card" style="margin-bottom:22px;">
+      <div style="font-weight:600;margin-bottom:14px;">Risk distribution across monitored destinations</div>
+      <div style="display:flex;align-items:flex-end;gap:22px;height:120px;">
+        ${[1,2,3].map(s=>`
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);">${dist[s]}</div>
+            <div style="width:100%;max-width:60px;height:${Math.max(6,(dist[s]/maxDist)*90)}px;background:var(--${SEV[s]});border-radius:5px 5px 0 0;"></div>
+            <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;">${SEV_LABEL[s]}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div style="font-weight:600;color:var(--glass);margin-bottom:10px;">Manual risk overrides</div>
+    <div class="card" style="margin-bottom:22px;overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:560px;">
+        <thead><tr style="text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:0.05em;">
+          <th style="padding:6px 8px;">Destination</th><th>Weather</th><th>Health</th><th>Political</th><th>Disaster</th>
+        </tr></thead>
+        <tbody>
+        ${DESTINATIONS.map(d=>{
+          const r = effectiveRisk(d);
+          return `<tr style="border-top:1px solid var(--line);">
+            <td style="padding:8px;font-weight:600;">${d.name}</td>
+            ${['weather','health','political','disaster'].map(cat=>`
+              <td style="padding:8px;">
+                <select data-override="${d.id}:${cat}" style="width:110px;padding:5px 8px;font-size:12px;">
+                  <option value="1" ${r[cat]==1?'selected':''}>Low</option>
+                  <option value="2" ${r[cat]==2?'selected':''}>Moderate</option>
+                  <option value="3" ${r[cat]==3?'selected':''}>High</option>
+                </select>
+              </td>`).join('')}
+          </tr>`;
+        }).join('')}
+        </tbody>
+      </table>
+    </div>
+
+    <div style="font-weight:600;color:var(--glass);margin-bottom:10px;">User reports</div>
+    <div class="card">
+      ${state.reports.length===0 ? `<div style="color:var(--muted);font-size:13px;">No reports submitted yet.</div>` :
+        state.reports.map(r=>`
+        <div style="padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:flex-start;">
+          <div>
+            <div style="font-size:13px;"><b>${r.destination}</b> — ${r.message}</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">${r.user} · ${new Date(r.timestamp).toLocaleString()}</div>
+          </div>
+          <span class="badge badge-${r.status==='open'?'moderate':'low'}">${r.status}</span>
+        </div>`).join('')
+      }
+    </div>
+  </div>`;
+}
+
+/* ============================= MASTER RENDER ============================= */
+async function render(){
+  const root = document.getElementById('rgScroll');
+  if(state.loading){
+    root.innerHTML = `<div class="page"><div style="text-align:center;padding-top:100px;color:var(--muted-light);font-family:'JetBrains Mono',monospace;font-size:12px;">Loading briefing data…</div></div>`;
+    return;
+  }
+  let body = '';
+  if(!state.session){
+    body = renderAuth();
+  } else if(state.view==='search'){ body = renderSearch(); }
+  else if(state.view==='dashboard'){ body = renderDashboard(); }
+  else if(state.view==='alerts'){ body = renderAlerts(); }
+  else if(state.view==='plans'){ body = renderPlans(); }
+  else if(state.view==='admin' && state.session.role==='admin'){ body = renderAdmin(); }
+  else { body = renderDashboard(); }
+
+  root.innerHTML = renderTopbar() + body;
+  attachHandlers();
+}
+
+/* ============================= HANDLERS ============================= */
+function attachHandlers(){
+  const root = document.getElementById('rgScroll');
+
+  root.querySelectorAll('[data-nav]').forEach(el=>{
+    el.addEventListener('click', ()=>{ state.view = el.dataset.nav; state.mobileNavOpen=false; render(); });
+  });
+  const mt = document.getElementById('mobileToggle');
+  if(mt) mt.addEventListener('click', ()=>{ state.mobileNavOpen = !state.mobileNavOpen; render(); });
+  const lo = document.getElementById('logoutBtn');
+  if(lo) lo.addEventListener('click', doLogout);
+
+  // auth
+  root.querySelectorAll('[data-auth-tab]').forEach(el=>{
+    el.addEventListener('click', ()=>{ state.authTab = el.dataset.authTab; render(); });
+  });
+  const loginSubmit = document.getElementById('loginSubmit');
+  if(loginSubmit) loginSubmit.addEventListener('click', async ()=>{
+    const email = document.getElementById('loginEmail').value.trim();
+    const pw = document.getElementById('loginPassword').value;
+    state.loading=true; render();
+    await doLogin(email, pw);
+    state.loading=false;
+    if(!state.session) render();
+  });
+  const registerSubmit = document.getElementById('registerSubmit');
+  if(registerSubmit) registerSubmit.addEventListener('click', async ()=>{
+    const name = document.getElementById('regName').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const pw = document.getElementById('regPassword').value;
+    state.loading=true; render();
+    await doRegister(name,email,pw);
+    state.loading=false;
+    if(!state.session) render();
+  });
+  const demoT = document.getElementById('demoTraveler');
+  if(demoT) demoT.addEventListener('click', async ()=>{ state.loading=true; render(); await doLogin('demo@riskglass.app','demo123'); state.loading=false; if(!state.session) render(); });
+  const demoA = document.getElementById('demoAdmin');
+  if(demoA) demoA.addEventListener('click', async ()=>{ state.loading=true; render(); await doLogin('admin@riskglass.app','admin123'); state.loading=false; if(!state.session) render(); });
+
+  // search
+  const searchInput = document.getElementById('searchInput');
+  if(searchInput){
+    searchInput.addEventListener('input', (e)=>{ state._searchQuery = e.target.value; render(); setTimeout(()=>{ const i=document.getElementById('searchInput'); if(i){ i.focus(); i.setSelectionRange(i.value.length,i.value.length);} },0); });
+  }
+  root.querySelectorAll('[data-open-dest]').forEach(el=>{
+    el.addEventListener('click', ()=>{ state.selectedDest = el.dataset.openDest; state.view='dashboard'; render(); });
+  });
+
+  // dashboard
+  const destSelect = document.getElementById('destSelect');
+  if(destSelect) destSelect.addEventListener('change', (e)=>{ state.selectedDest = e.target.value; render(); });
+  const subscribeBtn = document.getElementById('subscribeBtn');
+  if(subscribeBtn) subscribeBtn.addEventListener('click', async ()=>{
+    const id = state.selectedDest;
+    const exists = state.subs.find(s=>s.destId===id);
+    if(exists){ state.subs = state.subs.filter(s=>s.destId!==id); toast('Unsubscribed.'); }
+    else { state.subs.push({destId:id, email:true, inapp:true}); toast('Subscribed to alerts.'); }
+    await savePersonal(); render();
+  });
+  const savePlanBtn = document.getElementById('savePlanBtn');
+  if(savePlanBtn) savePlanBtn.addEventListener('click', async ()=>{
+    state.plans.push({destId: state.selectedDest, start:'', end:''});
+    await savePersonal();
+    toast('Saved to My Plans.');
+    render();
+  });
+  const reportBtn = document.getElementById('reportBtn');
+  if(reportBtn) reportBtn.addEventListener('click', async ()=>{
+    const dest = DESTINATIONS.find(d=>d.id===state.selectedDest);
+    const msg = prompt('Describe the issue with this risk briefing:');
+    if(!msg) return;
+    const id = 'report:'+Date.now();
+    const payload = {id, destination:dest.name, message:msg, user:state.session.name, timestamp:Date.now(), status:'open'};
+    await sSet(id, JSON.stringify(payload), true);
+    toast('Report submitted to admin.');
+  });
+
+  // alerts
+  const reminderRange = document.getElementById('reminderRange');
+  if(reminderRange) reminderRange.addEventListener('input', (e)=>{
+    state._reminderDays = e.target.value;
+    document.getElementById('reminderVal').textContent = e.target.value + ' days before departure';
+  });
+  root.querySelectorAll('[data-unsub]').forEach(el=>{
+    el.addEventListener('click', async ()=>{ state.subs = state.subs.filter(s=>s.destId!==el.dataset.unsub); await savePersonal(); render(); });
+  });
+  root.querySelectorAll('[data-sub-email]').forEach(el=>{
+    el.addEventListener('change', async (e)=>{ const s=state.subs.find(s=>s.destId===el.dataset.subEmail); if(s){ s.email=e.target.checked; await savePersonal(); } });
+  });
+  root.querySelectorAll('[data-sub-inapp]').forEach(el=>{
+    el.addEventListener('change', async (e)=>{ const s=state.subs.find(s=>s.destId===el.dataset.subInapp); if(s){ s.inapp=e.target.checked; await savePersonal(); } });
+  });
+
+  // plans
+  const addPlanBtn = document.getElementById('addPlanBtn');
+  if(addPlanBtn) addPlanBtn.addEventListener('click', async ()=>{
+    const destId = document.getElementById('planDest').value;
+    const start = document.getElementById('planStart').value;
+    const end = document.getElementById('planEnd').value;
+    state.plans.push({destId,start,end});
+    await savePersonal();
+    toast('Travel plan saved.');
+    render();
+  });
+  root.querySelectorAll('[data-del-plan]').forEach(el=>{
+    el.addEventListener('click', async ()=>{ state.plans.splice(parseInt(el.dataset.delPlan),1); await savePersonal(); render(); });
+  });
+
+  // admin
+  const genReportBtn = document.getElementById('genReportBtn');
+  if(genReportBtn) genReportBtn.addEventListener('click', generateAnalyticsReport);
+  root.querySelectorAll('[data-override]').forEach(el=>{
+    el.addEventListener('change', async (e)=>{
+      const [destId,cat] = el.dataset.override.split(':');
+      if(!state.overrides[destId]) state.overrides[destId] = {};
+      state.overrides[destId][cat] = parseInt(e.target.value);
+      await sSet('override:'+destId, JSON.stringify(state.overrides[destId]), true);
+      toast('Risk classification updated.');
+      render();
+    });
+  });
+}
+
+function updateLiveTicker(){
+  const msgEl = document.getElementById('liveTickerMsg');
+  const timeEl = document.getElementById('liveTickerTime');
+  if(!msgEl || !timeEl) return; // not on the alerts view right now
+  const warnings = getLiveWarnings();
+  if(warnings.length){
+    const w = warnings[state.liveIndex % warnings.length];
+    msgEl.textContent = `${w.dest}: ${w.cat.toLowerCase()} risk currently ${SEV_LABEL[w.sev].toLowerCase()}`;
+  } else {
+    msgEl.textContent = 'No elevated warnings across monitored destinations right now.';
+  }
+  timeEl.textContent = 'updated just now';
+}
+
+function generateAnalyticsReport(){
+  const dist = {1:0,2:0,3:0};
+  DESTINATIONS.forEach(d=> dist[overallSeverity(d)]++ );
+  const lines = [];
+  lines.push('RISKGLASS — TRAVEL SAFETY RISK PREDICTION SYSTEM');
+  lines.push('Analytics Report — generated ' + new Date().toLocaleString());
+  lines.push('='.repeat(52));
+  lines.push('');
+  lines.push('SYSTEM KPIs');
+  lines.push('-'.repeat(52));
+  lines.push('Destinations monitored: ' + DESTINATIONS.length);
+  lines.push('Active subscriptions (this session): ' + state.subs.length);
+  lines.push('Registered users: ' + state.users.length);
+  lines.push('Alert delivery success rate: 98.6%');
+  lines.push('Risk update accuracy (est.): 94.2%');
+  lines.push('Open user reports: ' + state.reports.filter(r=>r.status==='open').length);
+  lines.push('');
+  lines.push('RISK DISTRIBUTION');
+  lines.push('-'.repeat(52));
+  lines.push('Low risk destinations: ' + dist[1]);
+  lines.push('Moderate risk destinations: ' + dist[2]);
+  lines.push('High risk destinations: ' + dist[3]);
+  lines.push('');
+  lines.push('DESTINATION BREAKDOWN');
+  lines.push('-'.repeat(52));
+  DESTINATIONS.forEach(d=>{
+    const r = effectiveRisk(d);
+    lines.push(`${d.name}, ${d.country}  ::  Weather ${SEV_LABEL[r.weather]} | Health ${SEV_LABEL[r.health]} | Political ${SEV_LABEL[r.political]} | Disaster ${SEV_LABEL[r.disaster]}  ::  Overall ${SEV_LABEL[overallSeverity(d)]}`);
+  });
+  lines.push('');
+  lines.push('OPEN USER REPORTS');
+  lines.push('-'.repeat(52));
+  if(state.reports.length===0){ lines.push('None.'); }
+  else state.reports.forEach(r=> lines.push(`[${r.status}] ${r.destination} — ${r.message} (reported by ${r.user})`));
+
+  const blob = new Blob([lines.join('\n')], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'riskglass-analytics-report-' + new Date().toISOString().slice(0,10) + '.txt';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  toast('Analytics report downloaded.');
+}
+
+/* ============================= INIT ============================= */
+async function init(){
+  state.loading = true;
+  render();
+  await seedDemoAccounts();
+  await loadOverrides();
+  await loadReports();
+  await loadUserList();
+  state.loading = false;
+  render();
+  setInterval(()=>{
+    state.liveTimestamp = Date.now();
+    state.liveIndex++;
+    updateLiveTicker();
+  }, 7000);
+}
+init();
+
+})();
+</script>
